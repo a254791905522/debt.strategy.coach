@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Strategy Coach – A Payoff Plan You Can Sustain</title>
+    <meta name="description" content="Debt Strategy Coach helps you build a debt payoff plan that fits your stress level, fragile months, and real ability to stay consistent. Free on the App Store.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #071410;
+            --card: rgba(14, 32, 27, 0.9);
+            --line: rgba(212, 176, 106, 0.32);
+            --gold: #e4c48a;
+            --sage: #9dcdb4;
+            --mint: #e7f6ee;
+            --clay: #e0a48e;
+            --text: #d7e6dc;
+            --muted: #8ea89a;
+            --shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ink);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.65;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(157, 205, 180, 0.16), transparent 55%),
+                radial-gradient(ellipse 40% 30% at 100% 80%, rgba(224, 164, 142, 0.08), transparent 50%),
+                linear-gradient(180deg, #0a1a16 0%, #071410 45%, #0c1613 100%);
+        }
+
+        .ledger {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image: repeating-linear-gradient(
+                -12deg,
+                transparent,
+                transparent 46px,
+                rgba(228, 196, 138, 0.09) 46px,
+                rgba(228, 196, 138, 0.09) 47px
+            );
+            mask-image: linear-gradient(to bottom, black 10%, transparent 85%);
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+        }
+
+        header.hero {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 42px 40px 36px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header.hero::after {
+            content: "";
+            position: absolute;
+            right: -40px;
+            top: -50px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 18px solid rgba(157, 205, 180, 0.12);
+            border-bottom-color: rgba(228, 196, 138, 0.55);
+            transform: rotate(-20deg);
+        }
+
+        .mark {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            background: linear-gradient(160deg, #1c3a30 0%, #10241e 100%);
+            border: 1px solid var(--line);
+            color: var(--gold);
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 680;
+            font-size: 1.35rem;
+            letter-spacing: -0.03em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 680;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.05;
+            color: var(--mint);
+            letter-spacing: -0.03em;
+            max-width: 14ch;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            margin-top: 14px;
+            font-size: 1.15rem;
+            color: var(--gold);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            border: 1px solid rgba(157, 205, 180, 0.35);
+            background: rgba(157, 205, 180, 0.08);
+            color: var(--sage);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .lead {
+            margin-top: 28px;
+            max-width: 62ch;
+            font-size: 1.05rem;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+        }
+
+        .lead strong { color: var(--mint); font-weight: 600; }
+
+        .cta-row {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(180deg, #f3e2bc 0%, #e4c48a 100%);
+            color: #1a1408;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 22px;
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(228, 196, 138, 0.22);
+        }
+
+        .store:hover { transform: translateY(-1px); }
+
+        .store small {
+            display: block;
+            font-weight: 500;
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        section { margin-top: 28px; }
+
+        h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 560;
+            font-size: 1.7rem;
+            color: var(--mint);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section-note {
+            color: var(--muted);
+            margin-bottom: 16px;
+            max-width: 62ch;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .plan {
+            background: var(--card);
+            border: 1px solid rgba(157, 205, 180, 0.18);
+            border-radius: 20px;
+            padding: 22px 20px 20px;
+        }
+
+        .plan:nth-child(2) {
+            border-color: var(--line);
+            background: linear-gradient(180deg, rgba(228, 196, 138, 0.08), rgba(14, 32, 27, 0.92));
+        }
+
+        .plan h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.25rem;
+            color: var(--gold);
+            font-weight: 560;
+            margin-bottom: 8px;
+        }
+
+        .plan p { color: var(--text); font-size: 0.96rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 14px;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid rgba(157, 205, 180, 0.18);
+            border-radius: 20px;
+            padding: 24px 22px;
+        }
+
+        .panel h2 { font-size: 1.45rem; }
+
+        .panel ol, .panel ul { list-style: none; }
+
+        .panel li {
+            padding: 10px 0 10px 0;
+            border-top: 1px solid rgba(157, 205, 180, 0.12);
+            font-size: 0.98rem;
+        }
+
+        .panel li:first-of-type { border-top: none; }
+
+        .panel li strong { color: var(--mint); font-weight: 600; }
+
+        .kicker {
+            display: block;
+            color: var(--sage);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .fit {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .chip {
+            background: rgba(224, 164, 142, 0.1);
+            color: var(--clay);
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+
+        .disclaimer {
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            max-width: 70ch;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(157, 205, 180, 0.16);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 760px) {
+            header.hero { padding: 28px 22px 26px; }
+            .plans, .grid { grid-template-columns: 1fr; }
+            header.hero::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ledger" aria-hidden="true"></div>
+    <div class="page">
+        <header class="hero">
+            <div class="mark" aria-hidden="true">DS</div>
+            <p class="eyebrow">Finance · Payoff coaching</p>
+            <h1>Debt Strategy Coach</h1>
+            <p class="tagline">A payoff plan you can sustain.</p>
+            <div class="badges">
+                <span class="badge">Free</span>
+                <span class="badge">Finance</span>
+                <span class="badge">iPhone &amp; iPad</span>
+                <span class="badge">English</span>
+                <span class="badge">Ages 4+</span>
+            </div>
+            <p class="lead">Most payoff tools stop at the math: highest APR, smallest balance, interest saved, and a date on the calendar. <strong>Debt Strategy Coach</strong> goes one step further. It helps you choose a plan that also fits your stress level, fragile months, and how likely you are to keep going.</p>
+            <div class="cta-row">
+                <a class="store" href="https://apps.apple.com/us/app/debt-strategy-coach/id6761988216?uo=4" target="_blank" rel="noopener noreferrer">
+                    <span>
+                        <small>Download on the</small>
+                        App Store
+                    </span>
+                </a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Three ways to look at the same debts</h2>
+            <p class="section-note">Pain-Aware Payoff Mode compares a fast mathematical path with plans that are easier to live with.</p>
+            <div class="plans">
+                <article class="plan">
+                    <h3>Math-Best</h3>
+                    <p>The plan that leans on interest, balances, and payoff speed—the classic question of which debt to attack first.</p>
+                </article>
+                <article class="plan">
+                    <h3>Emotion-Safe</h3>
+                    <p>A softer route when quick wins, fewer targets, or a fragile month matter more than shaving the last dollar of interest.</p>
+                </article>
+                <article class="plan">
+                    <h3>Balanced</h3>
+                    <p>A middle path that keeps the numbers honest while leaving room for motivation and consistency.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="panel">
+                <h2>What you can do</h2>
+                <ol>
+                    <li>
+                        <span class="kicker">Set up</span>
+                        <strong>Add each debt</strong> with balance, APR, minimum payment, due date, type, and notes.
+                    </li>
+                    <li>
+                        <span class="kicker">Compare</span>
+                        Review familiar methods such as <strong>avalanche</strong> and <strong>snowball</strong>, then see them next to a plan built around adherence.
+                    </li>
+                    <li>
+                        <span class="kicker">This month</span>
+                        Open a <strong>monthly plan</strong>: what to focus on, which debt gets extra attention, and the next meaningful milestone.
+                    </li>
+                    <li>
+                        <span class="kicker">Watch the risk</span>
+                        <strong>Slip Risk Forecast</strong> flags months that look crowded, fragile, or mathematically strong but hard to stick with.
+                    </li>
+                    <li>
+                        <span class="kicker">Track</span>
+                        Follow debts cleared, balance reduced, projected payoff timing, and progress over time.
+                    </li>
+                </ol>
+            </article>
+            <article class="panel">
+                <h2>Built for real mixes of debt</h2>
+                <p class="section-note">Useful when several balances and due dates are competing for the same paycheck.</p>
+                <div class="fit">
+                    <span class="chip">Credit cards</span>
+                    <span class="chip">Personal loans</span>
+                    <span class="chip">Student loans</span>
+                    <span class="chip">Car loans</span>
+                    <span class="chip">Medical debt</span>
+                </div>
+                <p style="margin-top: 18px;">Essential payoff tools stay available without a paywall. The app is a planning companion: it does not replace a licensed financial, tax, or legal adviser.</p>
+            </article>
+        </section>
+
+        <p class="disclaimer">Requires a current Apple device running the iOS, iPadOS, macOS, or visionOS version listed on the App Store. English interface. Free to download.</p>
+
+        <footer>
+            <a href="privacy.html">Privacy Policy</a>
+            <span>Debt Strategy Coach · © LOOWZ STUDIO</span>
+        </footer>
+    </div>
+</body>
+
+</html>

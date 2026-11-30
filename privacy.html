@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy – Debt Strategy Coach</title>
+    <meta name="description" content="Privacy details for Debt Strategy Coach. The App Store listing states that the app does not collect data. Debt entries stay on your device.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #071410;
+            --card: rgba(14, 32, 27, 0.9);
+            --line: rgba(212, 176, 106, 0.32);
+            --gold: #e4c48a;
+            --sage: #9dcdb4;
+            --mint: #e7f6ee;
+            --clay: #e0a48e;
+            --text: #d7e6dc;
+            --muted: #8ea89a;
+            --shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ink);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.7;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(157, 205, 180, 0.16), transparent 55%),
+                radial-gradient(ellipse 40% 30% at 100% 80%, rgba(224, 164, 142, 0.08), transparent 50%),
+                linear-gradient(180deg, #0a1a16 0%, #071410 45%, #0c1613 100%);
+        }
+
+        .ledger {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image: repeating-linear-gradient(
+                -12deg,
+                transparent,
+                transparent 46px,
+                rgba(228, 196, 138, 0.09) 46px,
+                rgba(228, 196, 138, 0.09) 47px
+            );
+            mask-image: linear-gradient(to bottom, black 10%, transparent 85%);
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 36px 20px 72px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+        }
+
+        .topbar a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .topbar a:hover { text-decoration: underline; }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--sage);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(160deg, #1c3a30 0%, #10241e 100%);
+            border: 1px solid var(--line);
+            color: var(--gold);
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 680;
+            letter-spacing: -0.03em;
+            text-transform: none;
+            font-size: 0.85rem;
+        }
+
+        header.sheet {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 32px 32px 26px;
+            box-shadow: var(--shadow);
+        }
+
+        header.sheet h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 680;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            color: var(--mint);
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin: 8px 0 10px;
+        }
+
+        .eyebrow {
+            color: var(--sage);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .intro {
+            color: var(--text);
+            max-width: 58ch;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .fact {
+            border-radius: 14px;
+            padding: 14px 14px 12px;
+            background: rgba(7, 20, 16, 0.45);
+            border: 1px solid rgba(157, 205, 180, 0.16);
+        }
+
+        .fact span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .fact strong {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        main { margin-top: 8px; }
+
+        article {
+            margin-top: 14px;
+            background: var(--card);
+            border-radius: 20px;
+            border: 1px solid rgba(157, 205, 180, 0.16);
+            padding: 22px 24px 20px 22px;
+            border-left: 3px solid var(--gold);
+        }
+
+        article h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 560;
+            font-size: 1.28rem;
+            color: var(--mint);
+            margin-bottom: 8px;
+        }
+
+        article p { margin-bottom: 10px; }
+
+        article p:last-child { margin-bottom: 0; }
+
+        article ul {
+            margin: 8px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        article li {
+            position: relative;
+            padding: 7px 0 7px 16px;
+        }
+
+        article li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--sage);
+            position: absolute;
+            left: 0;
+            top: 0.72em;
+        }
+
+        article strong { color: var(--mint); font-weight: 600; }
+
+        article a {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .dated {
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        footer {
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 640px) {
+            header.sheet, article { padding-left: 18px; padding-right: 18px; }
+            .facts { grid-template-columns: 1fr; }
+            .brand-name { display: none; }
+            .topbar { align-items: center; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ledger" aria-hidden="true"></div>
+    <div class="page">
+        <div class="topbar">
+            <div class="brand"><span class="mark" aria-hidden="true">DS</span> <span class="brand-name">Debt Strategy Coach</span></div>
+            <a href="index.html">Product overview</a>
+        </div>
+
+        <header class="sheet">
+            <p class="eyebrow">Privacy for this app</p>
+            <h1>Your balances stay with you.</h1>
+            <p class="intro">This notice explains how <strong>Debt Strategy Coach</strong> treats the debt details you enter. It is written for this product only and follows the privacy label published on its App Store listing.</p>
+            <div class="facts" aria-label="Privacy snapshot">
+                <div class="fact"><span>Collection</span><strong>No data collected</strong></div>
+                <div class="fact"><span>Where plans live</span><strong>On your device</strong></div>
+                <div class="fact"><span>Account required</span><strong>No</strong></div>
+                <div class="fact"><span>Sale of debt details</span><strong>Not part of this app</strong></div>
+            </div>
+            <p class="dated">Effective November 30, 2026 · Publisher: LOOWZ STUDIO</p>
+        </header>
+
+        <main>
+            <article>
+                <h2>1. What you enter</h2>
+                <p>Debt Strategy Coach is a payoff planner. To build a monthly focus and compare strategies, you can record details such as:</p>
+                <ul>
+                    <li>Balance, APR, and minimum payment</li>
+                    <li>Due date and debt type</li>
+                    <li>Notes you choose to add</li>
+                    <li>The plan view you are using, including Math-Best, Emotion-Safe, and Balanced comparisons, plus progress such as debts cleared and projected timing</li>
+                </ul>
+                <p>These figures describe your own debts. The app uses them to show a plan, milestones, and a slip-risk reading. They are not a credit report, and the app does not pull balances from your bank or card issuer.</p>
+            </article>
+
+            <article>
+                <h2>2. Nothing is collected from the app</h2>
+                <p>On the App Store, the privacy label for Debt Strategy Coach states that <strong>the developer does not collect any data from this app</strong>. That means the publisher does not receive your debt list, notes, payoff comparisons, or a usage profile from the product.</p>
+                <p>Because no collection is reported, the entries and plans above are meant to remain on the iPhone or iPad where you typed them. Uninstalling the app removes that local copy with the app, subject to how your device handles deleted apps.</p>
+            </article>
+
+            <article>
+                <h2>3. What this product does not do</h2>
+                <ul>
+                    <li>It does not ask you to create a Debt Strategy Coach account.</li>
+                    <li>It does not sell, rent, or trade the balances and notes you type in.</li>
+                    <li>It does not use those figures to build an advertising profile for the publisher.</li>
+                    <li>It does not offer a cloud sync or social feed for your debts.</li>
+                </ul>
+                <p>Essential planning features are available without a paywall. If a future version changes any of this, the App Store privacy label and this page will be updated to match.</p>
+            </article>
+
+            <article>
+                <h2>4. Your device and Apple</h2>
+                <p>The app runs on Apple hardware. Downloading or updating it goes through the App Store, which Apple operates under its own terms. Apple may process Apple ID, device, and payment information for that store relationship. Debt Strategy Coach does not control those systems.</p>
+                <p>Apple’s privacy policy is at <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">apple.com/legal/privacy</a>. Device features such as backups you turn on yourself (for example an iCloud device backup) are controlled by your Apple settings, not by a separate upload from this app.</p>
+            </article>
+
+            <article>
+                <h2>5. Age rating</h2>
+                <p>The App Store rates Debt Strategy Coach <strong>4+</strong>. The subject is household debt planning, so it is aimed at adults managing their own balances. If a child uses a device you supervise, Apple’s Screen Time and Family Sharing controls govern installation. The app does not include a social network, public profile, or contact list.</p>
+            </article>
+
+            <article>
+                <h2>6. This page versus the store listing</h2>
+                <p>This website only introduces the app and states this privacy notice. It does not host your debt entries. If the store listing and this page ever differ, the <strong>App Store privacy label</strong> for the installed version is the disclosure Apple shows at download time.</p>
+                <p>We may revise this notice when the product changes. The effective date above moves with each revision. Earlier copies are replaced by the page you are reading.</p>
+            </article>
+
+            <article>
+                <h2>7. Privacy requests</h2>
+                <p>There is no publisher account to export or delete, because the app does not collect a copy of your information. To remove local plans, delete the data inside the app or remove Debt Strategy Coach from the device.</p>
+                <p>Questions about this notice can be sent through the App Store product page for Debt Strategy Coach. Please do not include full account numbers or complete debt statements in a store review.</p>
+                <p><a href="https://apps.apple.com/us/app/debt-strategy-coach/id6761988216?uo=4" target="_blank" rel="noopener noreferrer">Open Debt Strategy Coach on the App Store</a></p>
+            </article>
+        </main>
+
+        <footer>Debt Strategy Coach · © LOOWZ STUDIO</footer>
+    </div>
+</body>
+
+</html>
